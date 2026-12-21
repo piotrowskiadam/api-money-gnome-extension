@@ -315,6 +315,14 @@ export const TopbarIndicator = GObject.registerClass(
 
     override destroy(): void {
       this._unsubscribe?.();
+      this._listBox?.destroy();
+      this._listBox = null;
+      this._footerLabel?.destroy();
+      this._footerLabel = null;
+      this._panelIcon?.destroy();
+      this._panelIcon = null;
+      this._panelLabel?.destroy();
+      this._panelLabel = null;
       super.destroy();
     }
   },

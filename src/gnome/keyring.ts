@@ -1,12 +1,19 @@
 import Secret from 'gi://Secret?version=1';
 
-const CREDENTIAL_SCHEMA = new Secret.Schema(
-  'org.gnome.shell.extensions.api-money.Credentials',
-  Secret.SchemaFlags.NONE,
-  {
-    'account-id': Secret.SchemaAttributeType.STRING,
-  },
-);
+let credentialSchema: any = null;
+
+function getCredentialSchema(): any {
+  if (!credentialSchema) {
+    credentialSchema = new Secret.Schema(
+      'org.gnome.shell.extensions.api-money.Credentials',
+      Secret.SchemaFlags.NONE,
+      {
+        'account-id': Secret.SchemaAttributeType.STRING,
+      },
+    );
+  }
+  return credentialSchema;
+}
 
 export function storeCredentials(
   accountId: string,
@@ -15,7 +22,7 @@ export function storeCredentials(
 ): Promise<void> {
   return new Promise((resolve, reject) => {
     Secret.password_store(
-      CREDENTIAL_SCHEMA,
+      getCredentialSchema(),
       { 'account-id': accountId },
       Secret.COLLECTION_DEFAULT,
       `API Money: ${label}`,
@@ -42,7 +49,7 @@ export function lookupCredentials(
 ): Promise<Record<string, string> | null> {
   return new Promise((resolve, reject) => {
     Secret.password_lookup(
-      CREDENTIAL_SCHEMA,
+      getCredentialSchema(),
       { 'account-id': accountId },
       null,
       (_source: any, result: any) => {
@@ -75,7 +82,7 @@ export function lookupCredentials(
 export function deleteCredentials(accountId: string): Promise<void> {
   return new Promise((resolve, reject) => {
     Secret.password_clear(
-      CREDENTIAL_SCHEMA,
+      getCredentialSchema(),
       { 'account-id': accountId },
       null,
       (_source: any, result: any) => {

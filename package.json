@@ -10,7 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "install:local": "npm run build && rm -rf ~/.local/share/gnome-shell/extensions/api-money@piotrowskiadam.github.io && mkdir -p ~/.local/share/gnome-shell/extensions/api-money@piotrowskiadam.github.io && cp -r dist/* ~/.local/share/gnome-shell/extensions/api-money@piotrowskiadam.github.io/",
-    "pack": "npm run build && (cd dist && zip -r ../api-money@piotrowskiadam.github.io.shell-extension.zip .)"
+    "pack": "npm run build && rm -f api-money@piotrowskiadam.github.io.shell-extension.zip && (cd dist && zip -r ../api-money@piotrowskiadam.github.io.shell-extension.zip . -x 'schemas/gschemas.compiled')"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",

@@ -32,6 +32,7 @@ await Promise.all([
 ]);
 
 cpSync('metadata.json', resolve(distDir, 'metadata.json'));
+cpSync('LICENSE', resolve(distDir, 'LICENSE'));
 cpSync('stylesheet.css', resolve(distDir, 'stylesheet.css'));
 cpSync('icons', resolve(distDir, 'icons'), { recursive: true });
 cpSync('schemas', resolve(distDir, 'schemas'), { recursive: true });

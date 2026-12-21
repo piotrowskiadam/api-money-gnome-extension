@@ -456,6 +456,14 @@ const ApiMoneyDesktopActor = GObject.registerClass(
         this._contextMenu = null;
       }
       this._menuManager = null;
+      this._listBox?.destroy();
+      this._listBox = null;
+      this._footerLabel?.destroy();
+      this._footerLabel = null;
+      this._headerBox?.destroy();
+      this._headerBox = null;
+      this._titleLabel = null;
+      this._lockIcon = null;
       super.destroy();
     }
   },

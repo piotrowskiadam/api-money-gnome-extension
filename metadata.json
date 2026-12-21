@@ -1,7 +1,7 @@
 {
   "uuid": "api-money@piotrowskiadam.github.io",
   "name": "API Money",
-  "description": "Track remaining monetary balances across API providers (OpenRouter, DataForSEO, and more) in the top bar dropdown and/or as a desktop widget.",
+  "description": "Track remaining balances, credits, tokens, and monthly spend across API providers (OpenRouter, DataForSEO, OpenAI, Anthropic, Firecrawl, Jina.ai) in the top bar dropdown and/or as a draggable desktop widget. Credentials are stored securely in GNOME Keyring; network requests are only made to providers you explicitly configure.",
   "shell-version": [
     "46",
     "47",
@@ -10,7 +10,6 @@
     "50",
     "51"
   ],
-  "version": 1,
   "settings-schema": "org.gnome.shell.extensions.api-money",
   "url": "https://github.com/piotrowskiadam/api-money-gnome-extension"
 }
