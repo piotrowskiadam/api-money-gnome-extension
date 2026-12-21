@@ -1,0 +1,20 @@
+{
+  "name": "api-money-gnome-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "GNOME Shell extension showing API account balances (OpenRouter, DataForSEO, and more)",
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "install:local": "npm run build && rm -rf ~/.local/share/gnome-shell/extensions/api-money@piotrowskiadam.github.io && mkdir -p ~/.local/share/gnome-shell/extensions/api-money@piotrowskiadam.github.io && cp -r dist/* ~/.local/share/gnome-shell/extensions/api-money@piotrowskiadam.github.io/",
+    "pack": "npm run build && (cd dist && zip -r ../api-money@piotrowskiadam.github.io.shell-extension.zip .)"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}

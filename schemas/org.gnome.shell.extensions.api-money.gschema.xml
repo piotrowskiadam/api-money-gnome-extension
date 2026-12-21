@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.api-money" path="/org/gnome/shell/extensions/api-money/">
+    <key name="show-topbar" type="b">
+      <default>true</default>
+      <summary>Show top bar dropdown indicator</summary>
+    </key>
+    <key name="show-desktop-widget" type="b">
+      <default>false</default>
+      <summary>Show desktop widget on wallpaper</summary>
+    </key>
+    <key name="pinned-account-id" type="s">
+      <default>''</default>
+      <summary>Account ID shown directly in the top bar (empty = icon only)</summary>
+    </key>
+    <key name="topbar-compact-decimals" type="b">
+      <default>false</default>
+      <summary>Round top bar amount to whole dollars (e.g. $69 instead of $69.42)</summary>
+    </key>
+    <key name="auto-refresh-enabled" type="b">
+      <default>true</default>
+      <summary>Enable periodic background balance refresh</summary>
+    </key>
+    <key name="refresh-interval-minutes" type="i">
+      <default>15</default>
+      <range min="1" max="1440"/>
+      <summary>Auto-refresh interval in minutes</summary>
+    </key>
+    <key name="low-balance-notifications" type="b">
+      <default>true</default>
+      <summary>Send a desktop notification when an account drops below its warning threshold</summary>
+    </key>
+    <key name="widget-x" type="i">
+      <default>40</default>
+      <summary>Desktop widget horizontal offset from primary monitor origin</summary>
+    </key>
+    <key name="widget-y" type="i">
+      <default>80</default>
+      <summary>Desktop widget vertical offset from primary monitor origin</summary>
+    </key>
+    <key name="widget-locked" type="b">
+      <default>false</default>
+      <summary>Lock desktop widget position to prevent accidental dragging</summary>
+    </key>
+    <key name="widget-opacity" type="i">
+      <default>88</default>
+      <range min="0" max="100"/>
+      <summary>Desktop widget background opacity (percentage)</summary>
+    </key>
+    <key name="widget-scale" type="i">
+      <default>100</default>
+      <range min="75" max="200"/>
+      <summary>Desktop widget size scale (percentage)</summary>
+    </key>
+    <key name="widget-frameless" type="b">
+      <default>false</default>
+      <summary>Hide desktop widget card border, background, and shadow</summary>
+    </key>
+    <key name="widget-show-header" type="b">
+      <default>true</default>
+      <summary>Show title and quick action buttons on the desktop widget</summary>
+    </key>
+    <key name="widget-border-radius" type="i">
+      <default>16</default>
+      <range min="0" max="28"/>
+      <summary>Desktop widget corner radius in pixels</summary>
+    </key>
+    <key name="accounts-json" type="s">
+      <default>'[]'</default>
+      <summary>Serialized non-secret account configurations (JSON array)</summary>
+    </key>
+    <key name="balance-cache-json" type="s">
+      <default>'{}'</default>
+      <summary>Cached last known balances per account ID (JSON map)</summary>
+    </key>
+  </schema>
+</schemalist>

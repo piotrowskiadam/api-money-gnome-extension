@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.shell-extension.zip
+schemas/gschemas.compiled
+.DS_Store
